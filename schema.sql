@@ -38,8 +38,6 @@ CREATE TABLE Prets (
 )  ;
 
 
-
-
 CREATE TABLE Categories (
 	ID_category INT primary key ,
     libelle  Varchar (50),
