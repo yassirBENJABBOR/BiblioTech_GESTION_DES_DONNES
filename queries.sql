@@ -115,6 +115,20 @@ delete from Adherents where id_adherent =4 ;
 -- verification  et cascade en supprimon un adherent resultat : supression de table Ouvrage_categories aussi 
 delete from Categories where ID_category =9 ;
 
+-- insertion des donner invalider et non autoriser resultat error de check
+insert into Prets(date_sortie,date_retour_prevue,date_retour_reelle,ID_adherent,ID_ouvrage)
+	VALUES ('2027-08-12','2025-02-03',null,9,5);
+
+-- insertion des donner qui ne son pas existe dans un autre tableau resultat error 
+insert into Prets(date_sortie,date_retour_prevue,date_retour_reelle,ID_adherent,ID_ouvrage)
+	VALUES ('2027-08-12','2027-09-03',null,11,5);
+
+
+-- verification de ISBN d'un ouvrage  resultat : error car isbn est unique 
+update Ouvrages set ISBN = '9782253096344' where id_ouvrage = 2;
+
+
+
 select * from adherents ;
 select * from prets ;
 select * from Ouvrages;
