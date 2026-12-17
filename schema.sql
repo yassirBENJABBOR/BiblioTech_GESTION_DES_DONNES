@@ -36,7 +36,7 @@ CREATE TABLE Ouvrages (
 	ID_ouvrage INT primary key AUTO_INCREMENT not null,
     titre  Varchar (100),
     auteur   Varchar (50),
-    ISBN Varchar (50),
+    ISBN Varchar (50) unique,
     annee_publier SMALLINT UNSIGNED NOT NULL,
     NB_exemplaire  INT
 );
@@ -70,7 +70,12 @@ CREATE TABLE Prets (
 	ID_pret INT primary key AUTO_INCREMENT ,
     date_sortie DATE NOT NULL,
     date_retour_prevue Date NOT NULL ,
+    check (date_retour_prevue >= date_sortie) ,
     date_retour_reelle  Date ,
+    check (
+		date_retour_reelle is null or 
+		date_retour_reelle >= date_sortie
+	)  ,
     ID_adherent INT not null,
     ID_ouvrage INT NOT NULL,
     foreign key (ID_adherent) references Adherents(ID_adherent) on delete restrict,
@@ -156,6 +161,7 @@ select * from Ouvrages;
 select * from Prets;	
 SELECT * FROM Categories;
 select * from Ouvrage_categories
+
 
 
 		
